@@ -51,15 +51,15 @@ OUT1="$("$BIN" < "$TMP/in1.txt")"
 echo "$OUT1" > "$TMP/out1.txt"
 
 # Chicken Biryani 450 x 2 = 900, Cold Drink 120 x 2 = 240
-# Subtotal 1140.00, GST 5% = 57.00, Delivery 150.00, Grand Total 1347.00
+# Subtotal 1140.00, GST 16% = 182.40, Delivery 150.00, Grand Total 1472.40
 echo "$OUT1" | grep -q "INV-1001" || fail "invoice number INV-1001 missing"
 echo "$OUT1" | grep -q "Ali Khan" || fail "customer name missing"
 echo "$OUT1" | grep -q "1140.00" || fail "subtotal 1140.00 missing"
-echo "$OUT1" | grep -q "57.00" || fail "GST 57.00 missing"
-echo "$OUT1" | grep -q "1347.00" || fail "grand total 1347.00 missing"
+echo "$OUT1" | grep -q "182.40" || fail "GST 182.40 missing"
+echo "$OUT1" | grep -q "1472.40" || fail "grand total 1472.40 missing"
 echo "$OUT1" | grep -q "Out for Delivery" || fail "delivery status update missing"
 echo "$OUT1" | grep -q "Bilal" || fail "delivery person name missing"
-echo "$OUT1" | grep -q "Total Sales       : PKR 1347.00" || fail "sales summary total missing"
+echo "$OUT1" | grep -q "Total Sales       : PKR 1472.40" || fail "sales summary total missing"
 echo "OK: scenario 1 - order, bill, admin status, delivery tracking and report"
 
 # ------------------- Scenario 2: pickup order (no delivery fee) ------------
@@ -78,8 +78,8 @@ Sara Ahmed
 EOF
 
 OUT2="$("$BIN" < "$TMP/in2.txt")"
-# Pizza 1200 x 1 = 1200, GST 60.00, delivery 0.00, total 1260.00
-echo "$OUT2" | grep -q "1260.00" || fail "pickup grand total 1260.00 missing"
+# Pizza 1200 x 1 = 1200, GST 16% = 192.00, delivery 0.00, total 1392.00
+echo "$OUT2" | grep -q "1392.00" || fail "pickup grand total 1392.00 missing"
 echo "$OUT2" | grep -q "Order Type     : Pickup" || fail "pickup order type missing"
 echo "$OUT2" | grep -Eq "Delivery Charges +PKR +0\.00" || fail "pickup delivery charge should be 0.00"
 echo "$OUT2" | grep -q "Chicken Biryani" || fail "menu display missing"

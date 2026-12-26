@@ -10,7 +10,7 @@
 // It is a SEPARATE console application. It does not run inside the website.
 // The website (React + Node.js) is the online version of the same restaurant
 // management idea, and both follow the same billing rules:
-//   Subtotal + 5% GST + Delivery Charges (150 PKR for delivery, 0 for pickup).
+//   Subtotal + 16% GST + Delivery Charges (150 PKR for delivery, 0 for pickup).
 //
 // Compile:  g++ -std=c++17 -o royal_food_hub Royal_Food_Hub.cpp
 // Run:      ./royal_food_hub
@@ -28,7 +28,7 @@ const int MAX_FOODS = 30;    // maximum food items in the menu
 const int MAX_ORDERS = 50;   // maximum orders kept in memory
 const int MAX_ITEMS = 10;    // maximum different items in one order
 
-const double GST_RATE = 0.05;          // 5% GST
+const double GST_RATE = 0.16;          // 16% GST (same rate as the website)
 const double DELIVERY_CHARGES = 150.0; // flat delivery charges in PKR
 
 // Food menu arrays (the menu)
@@ -148,7 +148,7 @@ void showMenu() {
 // ---------------------- required function: calculateBill -------------------
 // Uses the simple billing formula:
 //   subtotal = sum of (price x quantity)
-//   gst      = subtotal x 5%
+//   gst      = subtotal x 16%
 //   delivery = 150 for delivery orders, 0 for pickup orders
 //   total    = subtotal + gst + delivery
 void calculateBill(int orderIndex) {
@@ -199,7 +199,7 @@ void printBill(int orderIndex) {
     }
     cout << "-----------------------------------------------" << endl;
     cout << left << setw(20) << "Subtotal" << right << setw(8) << "PKR" << setw(12) << billSubtotal << endl;
-    cout << left << setw(20) << "GST (5%)" << right << setw(8) << "PKR" << setw(12) << billGst << endl;
+    cout << left << setw(20) << "GST (16%)" << right << setw(8) << "PKR" << setw(12) << billGst << endl;
     cout << left << setw(20) << "Delivery Charges" << right << setw(8) << "PKR" << setw(12) << billDelivery << endl;
     cout << left << setw(20) << "Grand Total" << right << setw(8) << "PKR" << setw(12) << billTotal << endl;
     cout << "===============================================" << endl;
