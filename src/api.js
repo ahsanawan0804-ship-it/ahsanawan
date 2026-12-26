@@ -71,6 +71,9 @@ export function formatDate(iso) {
   });
 }
 
+// Pages show order/booking timestamps with this short name.
+export const dateTime = formatDate;
+
 export function formatDay(iso) {
   if (!iso) return '';
   const d = new Date(iso);
