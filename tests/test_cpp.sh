@@ -80,7 +80,8 @@ EOF
 OUT2="$("$BIN" < "$TMP/in2.txt")"
 # Pizza 1200 x 1 = 1200, GST 60.00, delivery 0.00, total 1260.00
 echo "$OUT2" | grep -q "1260.00" || fail "pickup grand total 1260.00 missing"
-echo "$OUT2" | grep -q "no delivery for it" || fail "pickup delivery note missing"
+echo "$OUT2" | grep -q "Order Type     : Pickup" || fail "pickup order type missing"
+echo "$OUT2" | grep -Eq "Delivery Charges +PKR +0\.00" || fail "pickup delivery charge should be 0.00"
 echo "$OUT2" | grep -q "Chicken Biryani" || fail "menu display missing"
 echo "OK: scenario 2 - pickup billing and menu display"
 
