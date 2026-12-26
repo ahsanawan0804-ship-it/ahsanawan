@@ -15,6 +15,8 @@ export default function AdminOrders() {
   const [search, setSearch] = useState('');
   const [openOrder, setOpenOrder] = useState(null);
   const [busy, setBusy] = useState(false);
+  // Message shown inside the order dialog after a status / payment update.
+  const [note, setNote] = useState(null);
 
   async function load(filter = statusFilter, q = search) {
     setLoading(true);
@@ -53,9 +55,12 @@ export default function AdminOrders() {
       const res = await api(`/admin/orders/${order.id}/status`, { method: 'PATCH', body: { status } });
       setOrders((list) => list.map((o) => (o.id === order.id ? res.order : o)));
       setOpenOrder(res.order);
+      setNote({ text: `${order.orderNumber} marked ${status}.`, type: 'success' });
       showToast(`${order.orderNumber} marked ${status}.`);
     } catch (err) {
-      showToast(err.message || 'Could not update status.', 'error');
+      const message = err.message || 'Could not update status.';
+      setNote({ text: message, type: 'error' });
+      showToast(message, 'error');
     } finally {
       setBusy(false);
     }
@@ -67,9 +72,12 @@ export default function AdminOrders() {
       const res = await api(`/admin/orders/${order.id}/payment`, { method: 'PATCH', body: { paymentStatus } });
       setOrders((list) => list.map((o) => (o.id === order.id ? res.order : o)));
       setOpenOrder(res.order);
+      setNote({ text: `${order.orderNumber} payment marked ${paymentStatus}.`, type: 'success' });
       showToast(`${order.orderNumber} payment marked ${paymentStatus}.`);
     } catch (err) {
-      showToast(err.message || 'Could not update payment.', 'error');
+      const message = err.message || 'Could not update payment.';
+      setNote({ text: message, type: 'error' });
+      showToast(message, 'error');
     } finally {
       setBusy(false);
     }
@@ -140,7 +148,7 @@ export default function AdminOrders() {
                   <td><StatusBadge status={o.paymentStatus} /></td>
                   <td><StatusBadge status={o.status} /></td>
                   <td>
-                    <button type="button" className="btn btn-dark btn-sm" onClick={() => setOpenOrder(o)}>Manage</button>
+                    <button type="button" className="btn btn-dark btn-sm" onClick={() => { setNote(null); setOpenOrder(o); }}>Manage</button>
                   </td>
                 </tr>
               ))}
@@ -150,8 +158,13 @@ export default function AdminOrders() {
       )}
 
       {openOrder && (
-        <Modal title={`Order ${openOrder.orderNumber}`} onClose={() => setOpenOrder(null)}>
+        <Modal title={`Order ${openOrder.orderNumber}`} onClose={() => { setNote(null); setOpenOrder(null); }}>
           <div className="stack" style={{ gap: 14 }}>
+            {note && (
+              <div className={note.type === 'error' ? 'form-error' : 'form-success'} role="status" data-testid="order-action-note">
+                {note.text}
+              </div>
+            )}
             <div className="delivery-box">
               <div className="row-between">
                 <strong>{openOrder.customerName}</strong>
