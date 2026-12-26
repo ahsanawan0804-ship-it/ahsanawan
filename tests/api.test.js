@@ -323,15 +323,15 @@ async function main() {
   // (no single-order route: read from list)
   const listAfter = await call('GET', '/api/admin/orders', undefined, adminToken);
   const deliveredOrder = listAfter.data.orders.find((o) => o.id === order2.id);
-  eq(deliveredOrder.paymentStatus, 'Paid (Cash on Delivery)', 'Delivering a COD order marks payment as paid');
+  eq(deliveredOrder.paymentStatus, 'Paid (Demo Payment)', 'Demo card payment stays clearly labelled as demo after delivery');
   ok(deliveredOrder.statusHistory.length === 6, 'Status history records every step');
   const locked = await call('PATCH', `/api/admin/orders/${order2.id}/status`, { status: 'Preparing' }, adminToken);
   eq(locked.status, 400, 'Delivered order cannot be changed back');
   const badStatus = await call('PATCH', `/api/admin/orders/${order1.id}/status`, { status: 'Flying' }, adminToken);
   eq(badStatus.status, 400, 'Invalid order status is rejected');
 
-  // Payment update
-  const payUpd = await call('PATCH', `/api/admin/orders/${order1.id}/payment`,
+  // Payment update (on the cancelled order so the COD delivery order stays pending for the delivery test)
+  const payUpd = await call('PATCH', `/api/admin/orders/${order3.id}/payment`,
     { paymentStatus: 'Paid (Cash)' }, adminToken);
   eq(payUpd.data.order.paymentStatus, 'Paid (Cash)', 'Admin can update payment status');
 
@@ -356,7 +356,7 @@ async function main() {
     { status: 'Delivered' }, adminToken);
   eq(deliv.data.delivery.status, 'Delivered', 'Delivery is completed');
   eq(deliv.data.order.status, 'Delivered', 'Order becomes Delivered with the delivery');
-  ok(deliv.data.order.paymentStatus.startsWith('Paid'), 'Delivered COD order is marked paid');
+  eq(deliv.data.order.paymentStatus, 'Paid (Cash on Delivery)', 'Delivering a COD order marks payment as Paid (Cash on Delivery)');
   const track3 = await call('GET', `/api/orders/track/${order1.orderNumber}`);
   eq(track3.data.order.status, 'Delivered', 'Customer sees Delivered on tracking');
   const badDelivStatus = await call('PATCH', `/api/admin/deliveries/${delivery1.id}`,
