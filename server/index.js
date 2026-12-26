@@ -66,7 +66,8 @@ app.get('/api/categories', (req, res) => {
   res.json({ categories });
 });
 
-app.get('/api/foods', (req, res) => {
+// Food menu. The same handler is also exposed at the read-only alias /api/menu.
+app.get(['/api/foods', '/api/menu'], (req, res) => {
   const db = getDb();
   const category = clean(req.query.category);
   const search = clean(req.query.search).toLowerCase();

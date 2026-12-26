@@ -21,7 +21,7 @@ Royal Food Hub is one complete project made of two parts that follow the same re
 | Backend API | `server/` | Authentication, cart-to-order calculation, orders, deliveries, bookings, reports |
 | Database | `data/db.json` (auto-created) | Customers, foods, categories, orders, deliveries, hall bookings, counters |
 | C++ console program | `Royal_Food_Hub.cpp` | Beginner C++ version of the same restaurant system |
-| Website tests | `tests/api.test.js` | 140 end-to-end API checks |
+| Website tests | `tests/api.test.js` | 143 end-to-end API checks |
 | C++ tests | `tests/test_cpp.sh` | Compiles the C++ file and runs 3 scripted sessions |
 | Presentation guide | `PRESENTATION_GUIDE.md` | Demo script, viva questions and answers |
 
@@ -241,13 +241,13 @@ The file uses only: variables, data types, input/output (`cin`/`cout`), if-else,
 | Check | Command | Result |
 |---|---|---|
 | Production build | `npm run build` | Passes |
-| Website/API end-to-end tests | `npm test` | Passes - 140 checks |
+| Website/API end-to-end tests | `npm test` | Passes - 143 checks |
 | C++ compile + console scenarios | `npm run test:cpp` | Passes - 3 scenarios |
 | Dependency security scan | AppJet security preset | Passed - 115 npm packages checked, 0 high/critical findings (only known advisories; does not prove source or OS security) |
 
 ### What the API test covers (`tests/api.test.js`)
 
-Homepage/menu APIs (18 categories, seeded foods, PKR prices, no zero prices), registration validation, duplicate email rejection, login/logout, session persistence, admin permissions (customers blocked from admin APIs), cart order placement with delivery and pickup, bill calculation and GST, receipt data, unique invoice numbers, order tracking, admin food add/edit/price update/availability/delete, category add/rename/delete, order status updates, cancellation restocking, payment updates, delivery assignment and status flow, customer history, hall booking submit/approve/reject, admin overview and sales reports.
+Homepage/menu APIs (18 categories, seeded foods, PKR prices, no zero prices, read-only `/api/menu` alias of `/api/foods`), registration validation, duplicate email rejection, login/logout, session persistence, admin permissions (customers blocked from admin APIs), cart order placement with delivery and pickup, bill calculation and GST, receipt data, unique invoice numbers, order tracking, admin food add/edit/price update/availability/delete, category add/rename/delete, order status updates, cancellation restocking, payment updates, delivery assignment and status flow, customer history, hall booking submit/approve/reject, admin overview and sales reports.
 
 ### What the C++ test covers (`tests/test_cpp.sh`)
 

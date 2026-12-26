@@ -100,8 +100,13 @@ async function main() {
   ok(cats.data.categories.every((c) => c.itemCount > 0), 'Every category has at least one food item');
 
   const foodsRes = await call('GET', '/api/foods');
+  eq(foodsRes.status, 200, 'GET /api/foods returns 200');
   const foods = foodsRes.data.foods;
   ok(foods.length >= 36, `Menu has ${foods.length} food items (>= 36)`);
+  const menuRes = await call('GET', '/api/menu');
+  eq(menuRes.status, 200, 'GET /api/menu returns 200');
+  eq(menuRes.data.count, foods.length, 'Menu alias count matches the food list');
+  eq(menuRes.data.foods.length, foods.length, 'Menu alias returns the same menu items');
   ok(
     foods.every((f) => f.price > 0 && f.name && f.description && f.image && f.categorySlug),
     'Every food item has name, image, description, category and price > 0'
