@@ -1,0 +1,28 @@
+{
+  "name": "royal-food-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Royal Food Hub - Complete Restaurant Management & Online Food Ordering System (First Semester CS Project)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node tests/api.test.js",
+    "test:cpp": "bash tests/test_cpp.sh"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}
